@@ -20,7 +20,16 @@ function loadRecentCalls() {
       });
 
       const weeks = Object.keys(byWeek).sort().reverse().slice(0, 2);
-      let html = '<div class="calls-grid">';
+      let html = '';
+      if (data.summary) {
+        const parts = [
+          data.summary.total_calls + ' completed events',
+          data.summary.high_alert_calls + ' High Alert',
+          data.summary.high_alert_extreme_moves + ' High Alert 8%+ moves'
+        ];
+        html += '<p class="calls-summary">' + parts.join(' · ') + '</p>';
+      }
+      html += '<div class="calls-grid">';
       weeks.forEach(ws => {
         html += '<div class="calls-week"><p class="week-label">' + weekLabel(ws) + '</p>';
         byWeek[ws].forEach(c => {
@@ -43,4 +52,7 @@ function loadRecentCalls() {
 
 // ── Init ─────────────────────────────────────────────────────────────────────
 
-loadRecentCalls();
+// Disabled for the Model B 0.4.0 release: the legacy recent_calls.json record is void
+// and the live track record is paused. index.html no longer loads this script either.
+// Re-enable only when a 0.4.0 track record is ready to publish.
+// loadRecentCalls();

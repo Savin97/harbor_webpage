@@ -237,6 +237,13 @@ h1 {
 .dp-score.high { color: var(--accent); }
 .dp-score.mid  { color: #7a6a42; }
 .dp-score.low  { color: var(--text-muted); }
+.dp-note {
+  font-size: 10px;
+  letter-spacing: .04em;
+  line-height: 1.6;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+}
 .dp-footer {
   display: flex;
   justify-content: flex-end;
@@ -285,6 +292,16 @@ h1 {
   flex-shrink: 0;
 }
 .btn:hover { opacity: .82; }
+.btn-secondary {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.beta-form {
+  margin-top: 14px;
+}
 
 /* ── Stats band ── */
 .stats-band {
@@ -295,6 +312,15 @@ h1 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 40px 48px;
+}
+.proof-note {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .05em;
+  color: var(--text-dim);
+  line-height: 1.6;
+  margin-top: 36px;
+  max-width: 620px;
 }
 .stat-item {
   display: flex;
@@ -383,6 +409,13 @@ h1 {
   flex-direction: column;
   gap: 40px;
   margin-bottom: 28px;
+}
+.calls-summary {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .05em;
+  color: var(--accent);
+  margin-bottom: 24px;
 }
 .calls-week {
   display: flex;
